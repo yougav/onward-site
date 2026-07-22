@@ -1,319 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Onward — a sobriety tracker, kept as a ship's log</title>
-<meta name="description" content="Onward counts days without alcohol as a voyage across real historical seas. On your phone, no account, no tracking. In development.">
-<meta name="theme-color" content="#0E1A2B">
-<meta property="og:title" content="Onward">
-<meta property="og:description" content="A sobriety tracker, kept as a ship's log. In development.">
-<meta property="og:type" content="website">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-180.png">
-<style>
-  :root{
-    --ink:#0E1A2B; --slate:#16263B; --horizon:#1E3A52; --line:#26405C;
-    --mist:#C9D6E5; --faint:#7E92AB; --beacon:#5FD0C5; --amber:#E8B65A;
-    --dim:#3A5170;
-    --gold-l:#E8B65A; --gold-d:#BE8C3C;
-    --tl-l:#5FD0C5;   --tl-d:#39837C;
-    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono: ui-monospace,SFMono-Regular,Menlo,monospace;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--ink);
-    background-image:radial-gradient(120% 60% at 50% -10%, #1A3047 0%, var(--ink) 55%);
-    background-attachment:fixed;
-    color:var(--mist);
-    font-family:var(--sans);
-    -webkit-font-smoothing:antialiased;
-    line-height:1.6;
-  }
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px 96px;}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Onward — a sobriety tracker, kept as a ship's log</title><meta name="description" content="Onward counts days without alcohol as a voyage across real historical seas."><meta name="theme-color" content="#0E1A2B"><meta property="og:title" content="Onward"><meta property="og:type" content="website"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{--ink:#0E1A2B;--slate:#16263B;--horizon:#1E3A52;--line:#26405C;--mist:#C9D6E5;--faint:#7E92AB;--beacon:#5FD0C5;--amber:#E8B65A;--squall:#A98BC9;--danger:#E0746A;--dim:#3A5170;
+--text-display:54px;--text-title:22px;--text-heading:17px;--text-body:15px;--text-small:13px;--text-caption:11px;--text-micro:10px;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--lh-tight:1.2;--lh-body:1.5;--lh-read:1.65;--track-caps:.16em;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--mist);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:var(--lh-body);overflow-x:hidden;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px;}
+.narrow{max-width:680px;margin:0 auto;}
+section{padding:var(--space-16) 0;}
+.eyebrow{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);font-weight:600;}
+h2.sec{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:400;color:#EAF2FA;line-height:var(--lh-tight);margin:var(--space-3) 0 var(--space-5);letter-spacing:-.01em;}
+.lead{font-size:var(--text-body);color:var(--faint);line-height:var(--lh-read);}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(120% 55% at 50% -5%,#1A3047 0%,var(--ink) 55%);padding:var(--space-16) 24px var(--space-12);}
+.rosewrap{width:clamp(140px,22vw,190px);margin-bottom:var(--space-6);}
+.rose{width:100%;height:auto;display:block;}
+.rose-star{transform-origin:100px 100px;}.rose-ring{transform-origin:100px 100px;}
+h1{font-family:var(--serif);font-size:clamp(52px,10vw,92px);font-weight:400;line-height:.95;letter-spacing:-.015em;color:#EAF2FA;margin-bottom:var(--space-5);}
+.hero-lede{font-family:var(--serif);font-size:clamp(20px,3.2vw,27px);color:var(--mist);line-height:1.4;max-width:22ch;margin:0 auto var(--space-4);}
+.hero-sub{font-size:var(--text-body);color:var(--faint);max-width:46ch;margin:0 auto var(--space-8);line-height:var(--lh-read);}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--beacon);color:#06231f;font-weight:600;font-size:var(--text-body);padding:14px 28px;border-radius:var(--radius-md);text-decoration:none;transition:transform .15s cubic-bezier(.2,0,0,1),filter .15s;}
+.cta:active{transform:scale(.97);filter:brightness(.94);}
+.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--mist);margin-left:12px;}
+.scrolltip{margin-top:var(--space-12);font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--dim);}
+.showcase{background:linear-gradient(180deg,var(--ink),#0c1929);}
+.phones{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:var(--space-8);}
+.phone{width:300px;background:var(--ink);border:1px solid var(--line);border-radius:28px;padding:22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);flex:none;}
+.phone-label{text-align:center;font-size:var(--text-small);color:var(--faint);margin-top:14px;}
+.ph-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;}
+.ph-eb{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);}
+.ph-h1{font-size:var(--text-title);font-weight:700;color:#EAF2FA;}
+.ph-clocks{text-align:right;}
+.ph-clk{font-size:var(--text-micro);color:var(--faint);white-space:nowrap;}.ph-cl{text-transform:uppercase;letter-spacing:.1em;}
+.ph-cv{font-family:var(--mono);color:var(--faint);}.ph-cv.big{font-size:var(--text-small);color:var(--mist);}
+.ph-hero{text-align:center;margin:8px 0 16px;}
+.ph-big{font-size:48px;font-weight:300;color:#EAF2FA;line-height:1;letter-spacing:-.02em;}
+.ph-biglab{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);margin-top:6px;}
+.ph-card{background:var(--slate);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;}
+.ph-gv{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;font-weight:600;color:var(--beacon);}
+.ph-gdiv{height:1px;background:#21364f;margin:12px 0;}
+.ph-grow{display:flex;justify-content:space-between;align-items:baseline;}
+.ph-gk{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);}
+.ph-gto{font-size:var(--text-small);color:var(--faint);}
+.ph-gport{font-size:var(--text-title);font-weight:600;color:var(--mist);margin-top:4px;}
+.ph-crumb{font-size:var(--text-small);color:var(--faint);margin-top:12px;}.ph-crumb .tgt{color:var(--amber);}.ph-crumb .ar{opacity:.5;}
+.ph-status{font-size:var(--text-small);color:var(--mist);margin:14px 2px;}.ph-status b{color:var(--beacon);}
+.ph-ribbon{display:flex;gap:10px;margin-bottom:12px;}
+.ph-pill{flex:1;background:var(--slate);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;text-align:center;}
+.ph-k{font-size:var(--text-micro);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);}
+.ph-vv{font-size:var(--text-heading);color:var(--mist);margin-top:5px;}
+.ph-btn{background:var(--beacon);color:#06231f;text-align:center;font-weight:600;font-size:var(--text-body);padding:15px;border-radius:var(--radius-md);}
+.pl-eb{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);text-align:center;}
+.pl-ti{font-family:var(--serif);font-size:var(--text-title);font-weight:400;color:#EAF2FA;text-align:center;margin-top:10px;}
+.pl-sub{font-size:var(--text-small);color:var(--faint);text-align:center;font-style:italic;margin-top:6px;}
+.pl-divider{height:1px;background:var(--line);margin:18px 0;}
+.pl-sec{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);text-align:center;}
+.pl-sec2{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);margin:6px 0 12px;}
+.pl-body{font-size:var(--text-small);color:var(--mist);line-height:var(--lh-read);margin-top:12px;}
+.pl-rk{display:flex;justify-content:space-between;font-size:var(--text-small);color:var(--faint);padding:9px 0;border-bottom:1px solid var(--line);}
+.pl-rk b{color:var(--mist);}
+.hongrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.hon{background:var(--slate);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;opacity:.5;}
+.hon.on{opacity:1;border-color:rgba(232,182,90,.4);}
+.hon-n{font-size:var(--text-small);color:var(--mist);font-weight:600;}
+.hon.on .hon-n{color:var(--amber);}
+.hon-d{font-size:var(--text-micro);color:var(--faint);margin-top:3px;}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);align-items:center;margin-bottom:var(--space-16);}
+.story:last-child{margin-bottom:0;}
+.story.flip .story-text{order:2;}
+.story h3{font-family:var(--serif);font-size:clamp(22px,3vw,30px);font-weight:400;color:#EAF2FA;line-height:var(--lh-tight);margin-bottom:var(--space-3);}
+.story p{font-size:var(--text-body);color:var(--faint);line-height:var(--lh-read);}
+.story-visual{display:flex;justify-content:center;}
+.motif{width:120px;height:120px;color:var(--beacon);opacity:.9;}
+.motif.amber{color:var(--amber);}
+.principles{background:#0c1929;}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-8);}
+.pcell h4{font-size:var(--text-heading);color:#EAF2FA;margin-bottom:var(--space-2);font-weight:600;}
+.pcell p{font-size:var(--text-small);color:var(--faint);line-height:var(--lh-read);}
+.plain{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-8);background:var(--slate);}
+.plain p{font-size:var(--text-body);color:var(--mist);line-height:var(--lh-read);margin-bottom:var(--space-3);}
+.plain p:last-child{margin:0;color:var(--faint);font-size:var(--text-small);}
+.ctaband{text-align:center;background:radial-gradient(120% 80% at 50% 120%,#1A3047 0%,var(--ink) 60%);}
+.ctaband h2{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:400;color:#EAF2FA;margin-bottom:var(--space-4);}
+.ctaband p{color:var(--faint);margin-bottom:var(--space-6);font-size:var(--text-body);}
+.mono-link{font-family:var(--mono);color:var(--beacon);text-decoration:none;font-size:var(--text-body);border-bottom:1px solid rgba(95,208,197,.35);padding-bottom:2px;}
+.support{border-top:1px solid var(--line);padding:var(--space-8) 0;font-size:var(--text-small);color:var(--faint);line-height:var(--lh-read);}
+.support strong{color:var(--mist);}.support a{color:var(--faint);}
+footer{padding:var(--space-6) 0 var(--space-12);font-family:var(--mono);font-size:var(--text-caption);color:var(--dim);text-align:center;letter-spacing:.04em;}
+@media (max-width:760px){.story,.pgrid{grid-template-columns:1fr;gap:var(--space-6);}.story.flip .story-text{order:0;}section{padding:var(--space-12) 0;}}
+@media (prefers-reduced-motion:no-preference){
+.rose-star{animation:settle 1.9s cubic-bezier(.16,1,.3,1) both;}
+.rose-ring{animation:ringin 1.4s ease-out both;}
+.rose-n{animation:nrise .6s ease 1.2s both;}
+@keyframes settle{0%{transform:rotate(-19deg);opacity:0;}55%{opacity:1;}78%{transform:rotate(3.2deg);}100%{transform:rotate(0);opacity:1;}}
+@keyframes ringin{from{opacity:0;transform:scale(.94);}to{opacity:.55;transform:none;}}
+@keyframes nrise{from{opacity:0;transform:translateY(4px);}to{opacity:1;}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1);}
+.reveal.in{opacity:1;transform:none;}}
 
-  /* ---- eyebrow / section label: the app's letter-spaced key ---- */
-  .eyebrow{
-    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-    color:var(--faint);font-weight:600;margin:0 0 14px;
-  }
+/* accurate helm */
+.phone.helm{width:322px;}
+.hm-top{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-bottom:10px;}
+.hm-clk{white-space:nowrap;}
+.hm-cl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);}
+.hm-cv{font-family:var(--mono);font-size:12px;color:var(--faint);}
+.hm-cv.hm-big{font-size:16px;color:var(--mist);}
+.hm-brand{margin-bottom:14px;}
+.hm-eb{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);}
+.hm-title{font-size:var(--text-title);font-weight:700;color:#EAF2FA;margin-top:2px;}
+.hm-hero{text-align:center;margin:2px 0 16px;}
+.hm-num{font-size:52px;font-weight:300;color:#EAF2FA;line-height:1;letter-spacing:-.02em;}
+.hm-numlab{font-size:var(--text-caption);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-top:7px;}
+.hm-card{background:var(--slate);border:1px solid var(--line);border-radius:var(--radius-lg);padding:15px 16px;}
+.hm-ship{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;font-weight:600;color:var(--beacon);}
+.hm-cardln{height:1px;background:#21364f;margin:11px 0;}
+.hm-row{display:flex;justify-content:space-between;align-items:baseline;}
+.hm-k{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);}
+.hm-to{font-size:var(--text-small);color:var(--faint);}
+.hm-port{font-size:var(--text-title);font-weight:600;color:var(--mist);margin-top:3px;}
+.hm-vslab{font-size:var(--text-micro);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:12px 0 7px;}
+.hm-leglab{display:flex;justify-content:space-between;margin:13px 0 5px;}
+.hm-leglab .l{font-size:var(--text-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);}
+.hm-leglab .r{font-size:var(--text-micro);letter-spacing:.03em;color:var(--faint);}
+.hm-crumb{font-size:var(--text-small);color:var(--faint);margin-top:13px;}
+.hm-crumb .tgt{color:var(--amber);}.hm-crumb .nx{color:var(--faint);}.hm-crumb .ar{opacity:.5;}
+.hm-shiplink{font-size:var(--text-small);color:var(--beacon);text-align:center;letter-spacing:.02em;}
+.hm-status{font-size:var(--text-small);color:var(--mist);margin:14px 2px 13px;line-height:1.5;}
+.hm-status b{color:var(--beacon);}
+.hm-pills{display:flex;gap:10px;margin-bottom:13px;}
+.hm-pill{flex:1;background:var(--slate);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 10px;text-align:center;}
+.hm-pk{font-size:var(--text-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);}
+.hm-pv{font-size:var(--text-heading);color:var(--mist);margin-top:5px;font-variant-numeric:tabular-nums;}
+.hm-psub{font-size:var(--text-micro);color:var(--faint);margin-top:4px;}
+.hm-btn{background:var(--beacon);color:#06231f;text-align:center;font-weight:600;font-size:var(--text-body);padding:15px;border-radius:var(--radius-md);}
+.hm-weather{text-align:center;font-size:var(--text-small);color:var(--faint);margin-top:11px;}
+/* charts */
+.phone.chart{width:322px;}
+.ch-eb{font-size:var(--text-caption);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--faint);font-weight:600;}
+.ch-right{float:right;font-size:var(--text-micro);letter-spacing:.1em;color:var(--dim);font-weight:400;}
+.ch-hero{font-size:20px;color:var(--beacon);font-weight:600;margin:4px 0 2px;}
+.ch-hero .ch-sub{font-size:12px;color:var(--faint);font-weight:400;}
+.ch-subline{font-size:var(--text-micro);color:var(--faint);margin-bottom:4px;}
+.ch-leg{display:flex;justify-content:center;gap:14px;margin-top:8px;}
+.ch-leg span{font-size:var(--text-micro);color:var(--faint);display:inline-flex;align-items:center;gap:4px;}
+.sw-line{width:14px;height:2px;background:#5FD0C5;display:inline-block;}
+.sw-dot{width:5px;height:5px;border-radius:50%;background:#C9D6E5;opacity:.5;display:inline-block;}
+.sw-ring{width:8px;height:8px;border-radius:50%;border:1.4px solid #A98BC9;box-sizing:border-box;display:inline-block;}
+/* log */
+.phone.log{width:322px;}
+.lg-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0 16px;}
+.lc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;}
+.lc-dot{width:15px;height:15px;border-radius:50%;}
+.lc-dot.made{background:#5FD0C5;}
+.lc-dot.wx{background:#A98BC9;}
+.lc-dot.hollow{border:1.5px solid #3A5170;box-sizing:border-box;}
+.lg-entry{border-top:1px solid var(--line);padding:12px 0;}
+.lg-day{font-size:var(--text-caption);letter-spacing:.04em;color:var(--faint);text-transform:uppercase;}
+.lg-made{color:#5FD0C5;}.lg-wx{color:#A98BC9;}
+.lg-note{font-size:var(--text-small);color:var(--mist);margin-top:6px;font-style:italic;line-height:1.5;}
 
-  /* ---- the emblem: the compass (the app's own mark, redrawn as vector) ---- */
-  .rose{width:132px;height:132px;display:block;margin:0 0 30px;overflow:visible;}
-  .rose .bezel{fill:none;stroke:var(--tl-l);stroke-width:2;opacity:.42;}
-  .rose .tick{stroke:var(--tl-l);stroke-width:1.6;opacity:.42;stroke-linecap:round;}
-  .rose .north{fill:var(--gold-l);}
-  .rose .hubring{fill:var(--ink);stroke:var(--tl-l);stroke-width:3;}
-  .rose .hubdot{fill:var(--gold-l);}
-  @media (prefers-reduced-motion: no-preference){
-    .rose .ring{transform-origin:256px 256px;animation:bear 48s linear infinite;}
-    .rose .star{transform-origin:256px 256px;animation:settle 1.1s cubic-bezier(.22,1,.3,1) both;}
-    @keyframes bear{to{transform:rotate(360deg);}}
-    @keyframes settle{from{transform:rotate(-14deg);opacity:0;}to{transform:none;opacity:1;}}
-  }
-
-  /* ---- hero: the compass rose leads ---- */
-  header{padding:72px 0 0;}
-  .rosewrap{width:clamp(150px,28vw,208px);margin:0 0 34px;}
-  .rose{width:100%;height:auto;display:block;}
-  .rose-star{transform-origin:100px 100px;}
-  .rose-ring{transform-origin:100px 100px;}
-  h1{
-    font-family:var(--serif);
-    font-size:clamp(44px,9vw,76px);
-    font-weight:400;line-height:1;letter-spacing:-.01em;
-    margin:0 0 20px;color:#EAF2FA;
-  }
-  .lede{
-    font-family:var(--serif);
-    font-size:clamp(19px,3.4vw,25px);
-    line-height:1.45;color:var(--mist);margin:0 0 14px;max-width:30ch;
-  }
-  .sub{font-size:15.5px;color:var(--faint);margin:0;max-width:46ch;}
-
-  /* ---- the signature: the ship's track ---- */
-  .track{margin:26px 0 0;}
-  .track svg{width:100%;height:auto;display:block;overflow:visible;}
-  .rail{stroke:var(--line);stroke-width:2;}
-  .sailed{stroke:var(--beacon);stroke-width:2.4;opacity:.75;stroke-linecap:round;}
-  .port{fill:var(--dim);}
-  .port.done{fill:var(--beacon);}
-  .ship{fill:#EAF2FA;}
-  .plabel{font-family:var(--mono);font-size:9.5px;fill:var(--faint);letter-spacing:.06em;}
-  .plabel.near{fill:var(--mist);}
-  .dest{fill:var(--amber);}
-  .trackcap{
-    font-size:12px;color:var(--faint);margin:16px 0 0;
-    display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
-  }
-  .trackcap b{color:var(--amber);font-weight:600;}
-
-  /* ---- status ---- */
-  .status{
-    margin:64px 0 0;padding:22px 24px;
-    background:var(--slate);border:1px solid var(--line);border-radius:16px;
-  }
-  .status .eyebrow{margin-bottom:10px;}
-  .status h2{
-    font-family:var(--serif);font-weight:400;font-size:22px;
-    margin:0 0 8px;color:#EAF2FA;
-  }
-  .status p{margin:0;color:var(--faint);font-size:15px;}
-
-  /* ---- what it is ---- */
-  section{margin:72px 0 0;}
-  .items{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
-  .item{background:var(--slate);padding:24px;display:flex;gap:18px;align-items:flex-start;}
-  .item svg{flex:none;width:40px;height:40px;color:var(--beacon);opacity:.9;margin-top:2px;}
-  .item.amberish svg{color:var(--amber);}
-  .item h3{
-    font-family:var(--serif);font-weight:400;font-size:18px;
-    margin:0 0 6px;color:#EAF2FA;line-height:1.3;
-  }
-  .item p{margin:0;font-size:14.5px;color:var(--faint);}
-
-  /* ---- plain-spoken block ---- */
-  .plain{
-    margin:72px 0 0;padding:30px 26px;
-    border:1px solid var(--line);border-radius:16px;background:transparent;
-  }
-  .plain p{margin:0 0 14px;font-size:15px;color:var(--mist);}
-  .plain p:last-child{margin:0;}
-  .plain .faint{color:var(--faint);font-size:14px;}
-
-  /* ---- contact ---- */
-  .contact{margin:64px 0 0;text-align:center;}
-  .contact a{
-    font-family:var(--mono);font-size:15px;color:var(--beacon);
-    text-decoration:none;border-bottom:1px solid rgba(95,208,197,.35);
-    padding-bottom:2px;
-  }
-  .contact a:hover,.contact a:focus-visible{border-bottom-color:var(--beacon);}
-  .contact p{margin:0 0 12px;color:var(--faint);font-size:14px;}
-
-  /* ---- support ---- */
-  .support{
-    margin:56px 0 0;padding-top:26px;border-top:1px solid var(--line);
-    font-size:13.5px;color:var(--faint);line-height:1.65;
-  }
-  .support a{color:var(--faint);}
-  .support strong{color:var(--mist);font-weight:600;}
-
-  footer{margin:48px 0 0;font-size:12px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em;}
-
-  a:focus-visible,:focus-visible{outline:2px solid var(--beacon);outline-offset:3px;border-radius:3px;}
-
-  /* ---- the one orchestrated moment: the track draws itself ---- */
-  @media (prefers-reduced-motion: no-preference){
-    .rose-star{animation:settle 1.9s cubic-bezier(.16,1,.3,1) both;}
-    .rose-ring{animation:ringin 1.4s ease-out both;}
-    .rose-n{animation:rise .6s ease 1.2s both;}
-    @keyframes settle{
-      0%{transform:rotate(-19deg);opacity:0;}
-      55%{opacity:1;}
-      78%{transform:rotate(3.2deg);}
-      100%{transform:rotate(0);opacity:1;}
-    }
-    @keyframes ringin{from{opacity:0;transform:scale(.94);}to{opacity:.55;transform:none;}}
-    .sailed{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:sail 1.6s cubic-bezier(.4,0,.2,1) .35s forwards;}
-    .pmark{opacity:0;animation:rise .5s ease forwards;}
-    .ship{opacity:0;animation:rise .6s ease 1.5s forwards;}
-    @keyframes sail{to{stroke-dashoffset:0;}}
-    @keyframes rise{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .sailed{stroke-dashoffset:0;}
-  }
-  @media (max-width:600px){
-    header{padding-top:60px;}
-    .item{padding:20px;gap:14px;}
-    .plabel{font-size:8.5px;}
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <div class="rosewrap">
-      <svg viewBox="0 0 200 200" class="rose" aria-hidden="true">
-        <defs>
-          <radialGradient id="roseglow" cx="50%" cy="42%" r="62%">
-            <stop offset="0%" stop-color="#22405E"/>
-            <stop offset="100%" stop-color="#0E1A2B" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <circle cx="100" cy="100" r="88" fill="url(#roseglow)"/>
-        <g class="rose-ring" stroke="#5FD0C5" fill="none" opacity=".55">
-          <circle cx="100" cy="100" r="72" stroke-width="1.3"/>
-          <g stroke-width="1.1"><line x1="166.0" y1="100.0" x2="172.0" y2="100.0"/><line x1="165.7" y1="117.6" x2="169.5" y2="118.6"/><line x1="158.9" y1="134.0" x2="162.4" y2="136.0"/><line x1="146.7" y1="146.7" x2="150.9" y2="150.9"/><line x1="134.0" y1="158.9" x2="136.0" y2="162.4"/><line x1="117.6" y1="165.7" x2="118.6" y2="169.5"/><line x1="100.0" y1="166.0" x2="100.0" y2="172.0"/><line x1="82.4" y1="165.7" x2="81.4" y2="169.5"/><line x1="66.0" y1="158.9" x2="64.0" y2="162.4"/><line x1="53.3" y1="146.7" x2="49.1" y2="150.9"/><line x1="41.1" y1="134.0" x2="37.6" y2="136.0"/><line x1="34.3" y1="117.6" x2="30.5" y2="118.6"/><line x1="34.0" y1="100.0" x2="28.0" y2="100.0"/><line x1="34.3" y1="82.4" x2="30.5" y2="81.4"/><line x1="41.1" y1="66.0" x2="37.6" y2="64.0"/><line x1="53.3" y1="53.3" x2="49.1" y2="49.1"/><line x1="66.0" y1="41.1" x2="64.0" y2="37.6"/><line x1="82.4" y1="34.3" x2="81.4" y2="30.5"/><line x1="100.0" y1="34.0" x2="100.0" y2="28.0"/><line x1="117.6" y1="34.3" x2="118.6" y2="30.5"/><line x1="134.0" y1="41.1" x2="136.0" y2="37.6"/><line x1="146.7" y1="53.3" x2="150.9" y2="49.1"/><line x1="158.9" y1="66.0" x2="162.4" y2="64.0"/><line x1="165.7" y1="82.4" x2="169.5" y2="81.4"/></g>
-        </g>
-        <circle class="rose-n" cx="100" cy="24" r="3.4" fill="#E8B65A"/>
-        <g class="rose-star">
-          <path d="M138.2,138.2 L98.9,109.5 L100,100 L109.5,98.9 ZM61.8,138.2 L90.5,98.9 L100,100 L101.1,109.5 ZM61.8,61.8 L101.1,90.5 L100,100 L90.5,101.1 ZM138.2,61.8 L109.5,101.1 L100,100 L98.9,90.5 ZM150.0,100.0 L106.0,107.0 L100,100 L106.0,93.0 ZM100.0,150.0 L93.0,106.0 L100,100 L107.0,106.0 ZM50.0,100.0 L94.0,93.0 L100,100 L94.0,107.0 ZM100.0,50.0 L107.0,94.0 L100,100 L93.0,94.0 Z" fill="#4FA89E"/>
-          <path d="M100.0,26.0 L108.5,94.0 L100,100 L91.5,94.0 ZM100.0,174.0 L91.5,106.0 L100,100 L108.5,106.0 ZM170.0,100.0 L106.0,108.0 L100,100 L106.0,92.0 ZM30.0,100.0 L94.0,92.0 L100,100 L94.0,108.0 Z" fill="#E8B65A"/>
-          <circle cx="100" cy="100" r="9" fill="#5FD0C5"/>
-          <circle cx="100" cy="100" r="6.4" fill="#0E1A2B"/>
-          <circle cx="100" cy="100" r="2.2" fill="#E8B65A"/>
-        </g>
-      </svg>
-    </div>
-    <p class="eyebrow">Onward</p>
-    <h1>Onward</h1>
-    <p class="lede">A sobriety tracker, kept as a ship&rsquo;s log.</p>
-    <p class="sub">Days without alcohol, counted as a voyage across real historical seas &mdash; with the true stories of the ports you pass, and a record that never leaves your phone.</p>
-  </header>
-
-
-
-  <div class="status">
-    <p class="eyebrow">Where this has got to</p>
-    <h2>Still under construction.</h2>
-    <p>Onward is being built and tested. A small private beta is coming &mdash; if you&rsquo;d like to be part of it, or you just want to know when it&rsquo;s ready, get in touch below.</p>
-  <!-- THE SIGNATURE: the app's own ship's-track strip.
-       It marks the app's five voyages — and the ship's position marks
-       where this project itself has got to. Under way, not finished. -->
-  <div class="track" role="img" aria-label="A ship's track marking five voyages: the Shakedown, the Spray, the Beagle, the Endurance and the Circuit. The ship is early on its course — the project is under way, not finished.">
-    <svg viewBox="0 0 700 96" preserveAspectRatio="xMidYMid meet">
-      <line class="rail" x1="10" y1="40" x2="690" y2="40"/>
-      <line class="sailed" style="--len:112" x1="10" y1="40" x2="122" y2="40"/>
-
-      <g class="pmark" style="animation-delay:.45s">
-        <circle class="port done" cx="10" cy="40" r="4.5"/>
-        <text class="plabel near" x="10" y="64" text-anchor="start">SHAKEDOWN</text>
-      </g>
-      <g class="pmark" style="animation-delay:.75s">
-        <circle class="port" cx="180" cy="40" r="3.5"/>
-        <text class="plabel" x="180" y="64" text-anchor="middle">THE SPRAY</text>
-      </g>
-      <g class="pmark" style="animation-delay:.95s">
-        <circle class="port" cx="350" cy="40" r="3.5"/>
-        <text class="plabel" x="350" y="64" text-anchor="middle">THE BEAGLE</text>
-      </g>
-      <g class="pmark" style="animation-delay:1.15s">
-        <circle class="port" cx="520" cy="40" r="3.5"/>
-        <text class="plabel" x="520" y="64" text-anchor="middle">THE ENDURANCE</text>
-      </g>
-      <g class="pmark" style="animation-delay:1.35s">
-        <line x1="690" y1="28" x2="690" y2="43" stroke="#E8B65A" stroke-width="1.4"/>
-        <path class="dest" d="M690 28 L702 33.5 L690 39 Z"/>
-        <text class="plabel" x="690" y="64" text-anchor="end">THE CIRCUIT</text>
-      </g>
-
-      <circle class="ship" cx="122" cy="40" r="5.5"/>
-    </svg>
-  </div>
-  <p class="trackcap"><span>Five voyages, sailed a day at a time.</span> <b>Currently: somewhere off the Azores.</b></p>  </div>
-
-  <section>
-    <p class="eyebrow">What it is</p>
-    <div class="items">
-
-      <div class="item">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-          <circle cx="24" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/>
-          <line x1="13" y1="28" x2="35" y2="28" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
-        <div>
-          <h3>Every clear day is a day's sailing.</h3>
-          <p>Your days without alcohol carry you along a real voyage — Slocum's <i>Spray</i>, Darwin's <i>Beagle</i>, Shackleton's <i>Endurance</i>. A hard day is weather, not failure: the voyage keeps everything you've already made good.</p>
-        </div>
+</style></head><body><header class="hero"><div class="rosewrap"><svg viewBox="0 0 200 200" class="rose" aria-hidden="true">
+      <defs><radialGradient id="rg" cx="50%" cy="42%" r="62%"><stop offset="0%" stop-color="#22405E"/><stop offset="100%" stop-color="#0E1A2B" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="88" fill="url(#rg)"/>
+      <g class="rose-ring" stroke="#5FD0C5" fill="none" opacity=".55"><circle cx="100" cy="100" r="72" stroke-width="1.3"/><g stroke-width="1.1"><line x1="166.0" y1="100.0" x2="172.0" y2="100.0"/><line x1="165.7" y1="117.6" x2="169.5" y2="118.6"/><line x1="158.9" y1="134.0" x2="162.4" y2="136.0"/><line x1="146.7" y1="146.7" x2="150.9" y2="150.9"/><line x1="134.0" y1="158.9" x2="136.0" y2="162.4"/><line x1="117.6" y1="165.7" x2="118.6" y2="169.5"/><line x1="100.0" y1="166.0" x2="100.0" y2="172.0"/><line x1="82.4" y1="165.7" x2="81.4" y2="169.5"/><line x1="66.0" y1="158.9" x2="64.0" y2="162.4"/><line x1="53.3" y1="146.7" x2="49.1" y2="150.9"/><line x1="41.1" y1="134.0" x2="37.6" y2="136.0"/><line x1="34.3" y1="117.6" x2="30.5" y2="118.6"/><line x1="34.0" y1="100.0" x2="28.0" y2="100.0"/><line x1="34.3" y1="82.4" x2="30.5" y2="81.4"/><line x1="41.1" y1="66.0" x2="37.6" y2="64.0"/><line x1="53.3" y1="53.3" x2="49.1" y2="49.1"/><line x1="66.0" y1="41.1" x2="64.0" y2="37.6"/><line x1="82.4" y1="34.3" x2="81.4" y2="30.5"/><line x1="100.0" y1="34.0" x2="100.0" y2="28.0"/><line x1="117.6" y1="34.3" x2="118.6" y2="30.5"/><line x1="134.0" y1="41.1" x2="136.0" y2="37.6"/><line x1="146.7" y1="53.3" x2="150.9" y2="49.1"/><line x1="158.9" y1="66.0" x2="162.4" y2="64.0"/><line x1="165.7" y1="82.4" x2="169.5" y2="81.4"/></g></g>
+      <circle class="rose-n" cx="100" cy="24" r="3.4" fill="#E8B65A"/>
+      <g class="rose-star"><path d="M138.2,138.2 L98.9,109.5 L100,100 L109.5,98.9 ZM61.8,138.2 L90.5,98.9 L100,100 L101.1,109.5 ZM61.8,61.8 L101.1,90.5 L100,100 L90.5,101.1 ZM138.2,61.8 L109.5,101.1 L100,100 L98.9,90.5 ZM150.0,100.0 L106.0,107.0 L100,100 L106.0,93.0 ZM100.0,150.0 L93.0,106.0 L100,100 L107.0,106.0 ZM50.0,100.0 L94.0,93.0 L100,100 L94.0,107.0 ZM100.0,50.0 L107.0,94.0 L100,100 L93.0,94.0 Z" fill="#4FA89E"/><path d="M100.0,26.0 L108.5,94.0 L100,100 L91.5,94.0 ZM100.0,174.0 L91.5,106.0 L100,100 L108.5,106.0 ZM170.0,100.0 L106.0,108.0 L100,100 L106.0,92.0 ZM30.0,100.0 L94.0,92.0 L100,100 L94.0,108.0 Z" fill="#E8B65A"/><circle cx="100" cy="100" r="9" fill="#5FD0C5"/><circle cx="100" cy="100" r="6.4" fill="#0E1A2B"/><circle cx="100" cy="100" r="2.2" fill="#E8B65A"/></g></svg></div><h1>Onward</h1><p class="hero-lede">A sobriety tracker, kept as a ship&rsquo;s log.</p><p class="hero-sub">Days without alcohol, counted not as a streak but as a voyage &mdash; with the true stories of the ports you pass, and a record that never leaves your phone.</p><div><a href="#beta" class="cta">Join the beta</a><a href="#how" class="cta ghost">See how it works</a></div><div class="scrolltip">Scroll to come aboard</div></header><section class="showcase" id="how"><div class="wrap"><div class="narrow" style="text-align:center"><p class="eyebrow">The daily view</p><h2 class="sec">Your progress, as a passage at sea.</h2><p class="lead">Open Onward and you’re at the helm. Days made good, the port ahead, the run still to make. Not a streak counter — a voyage you’re actually on.</p></div><div class="phones reveal"><div><div class="phone helm">
+      <div class="hm-top">
+        <div class="hm-clk"><span class="hm-cl">Under way</span> <span class="hm-cv hm-big">22d 10:13:33</span></div>
+        <div class="hm-clk"><span class="hm-cl">Clean run</span> <span class="hm-cv">4d 12:47:33</span></div>
       </div>
-
-      <div class="item amberish">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-          <line x1="19" y1="13" x2="19" y2="33" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M19 14 L29 18 L19 22 Z" fill="currentColor"/>
-        </svg>
-        <div>
-          <h3>Reaching a port unlocks its story.</h3>
-          <p>Forty-one landfalls, each a real place with a true account of what happened there — sourced, not invented. Finish a voyage and you earn its passage log: the history, set against your own crossing.</p>
-        </div>
+      <div class="hm-brand"><div class="hm-eb">Onward</div><div class="hm-title">Helm</div></div>
+      <div class="hm-hero"><div class="hm-num">18</div><div class="hm-numlab">Days made good</div></div>
+      <div class="hm-card">
+        <div class="hm-ship">The Spray</div>
+        <div class="hm-cardln"></div>
+        <div class="hm-row"><span class="hm-k">Next port</span><span class="hm-to">3 days to run</span></div>
+        <div class="hm-port">Samoa</div>
+        <div class="hm-vslab">Voyage &middot; day 12 of 30 &middot; port 5 of 9</div>
+        <svg viewBox="0 0 320 20" style="width:100%;height:18px;display:block"><line x1="14" y1="10" x2="306" y2="10" stroke="#243a52" stroke-width="2"/><line x1="14" y1="10" x2="130.8" y2="10" stroke="#5FD0C5" stroke-width="2.4" opacity="0.75"/><circle cx="14" cy="10" r="3.6" fill="#5FD0C5"/><circle cx="49.04" cy="10" r="3.6" fill="#5FD0C5"/><circle cx="89.92" cy="10" r="3.6" fill="#5FD0C5"/><circle cx="130.8" cy="10" r="2.8" fill="#3A5170"/><circle cx="168.76000000000002" cy="10" r="5" fill="#0E1A2B" stroke="#E8B65A" stroke-width="1.8"/><circle cx="206.72" cy="10" r="2.8" fill="#3A5170"/><circle cx="247.60000000000002" cy="10" r="2.8" fill="#3A5170"/><circle cx="276.8" cy="10" r="2.8" fill="#3A5170"/><path d="M306.0 3 L306.0 16 M306.0 3 L315.0 8 L306.0 12 Z" fill="#E8B65A" stroke="#E8B65A" stroke-width="1.3"/><circle cx="130.8" cy="10" r="4.5" fill="#EAF2FA"/></svg>
+        <div class="hm-leglab"><span class="l">This leg &middot; 3 days</span><span class="r">daily marks</span></div>
+        <svg viewBox="0 0 320 20" style="width:100%;height:18px;display:block"><line x1="20" y1="10" x2="300" y2="10" stroke="#243a52" stroke-width="2"/><line x1="119.11999999999999" y1="4" x2="119.11999999999999" y2="16" stroke="#243a52" stroke-width="1"/><line x1="212.56" y1="4" x2="212.56" y2="16" stroke="#243a52" stroke-width="1"/><circle cx="20" cy="10" r="7" fill="#0E1A2B" stroke="#7E92AB" stroke-width="1.6"/><circle cx="20" cy="10" r="3" fill="#C9D6E5"/><circle cx="300" cy="10" r="7" fill="none" stroke="#E8B65A" stroke-width="1.8"/><circle cx="300" cy="10" r="3" fill="#E8B65A"/></svg>
+        <div class="hm-crumb">Juan Fern&aacute;ndez <span class="ar">&rarr;</span> <span class="tgt">Samoa</span> <span class="ar">&rarr;</span> <span class="nx">Sydney</span></div>
+        <div class="hm-cardln"></div>
+        <div class="hm-shiplink">The Spray &rsaquo;</div>
       </div>
-
-      <div class="item">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-          <path d="M12 20 Q18 15 24 20 T36 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M12 29 Q18 24 24 29 T36 29" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
-        <div>
-          <h3>It stays on your phone.</h3>
-          <p>No account. No sign-in. Nothing uploaded, nothing tracked, no ads, ever. Onward runs entirely on your own device — which also means the record is yours to keep, and yours to lose, so it will nag you gently to save a copy.</p>
-        </div>
+      <div class="hm-status"><b>Making way.</b> Steady on the helm, holding your course.</div>
+      <div class="hm-pills">
+        <div class="hm-pill"><div class="hm-pk">Trim &middot; this leg</div><div class="hm-pv">100%</div></div>
+        <div class="hm-pill"><div class="hm-pk">Salvage &middot; banked</div><div class="hm-pv">&pound;380.00</div><div class="hm-psub">+&pound;7.69 today &middot; filling</div></div>
       </div>
-
-    </div>
-  </section>
-
-  <div class="plain">
-    <p>Onward was built by one person, for himself, because nothing else counted the days in a way he wanted to look at. It's free, and it will stay free.</p>
-    <p class="faint">It's a log book, not treatment, and it isn't written by a clinician. It won't tell you you're doing badly, and it won't congratulate you for things you didn't do.</p>
-  </div>
-
-  <div class="contact">
-    <p>Beta, questions, or just to say hello:</p>
-    <a href="mailto:hello@voyageonward.com">hello@voyageonward.com</a>
-  </div>
-
-  <div class="support">
-    <strong>If you need more than a log book.</strong>
-    If drinking is causing you harm, or you're finding it hard to stop, real people can help — and asking is not a failure of anything.
-    If you've been drinking heavily every day, stopping suddenly can be medically dangerous; a doctor can help you come off safely.
-    <br>
-    UK — Drinkline: <a href="tel:03001231110">0300 123 1110</a> (free, confidential) · Samaritans: <a href="tel:116123">116 123</a>, any reason, any hour.
-    Elsewhere — <a href="https://www.aa.org">aa.org</a> · <a href="https://smartrecovery.org">smartrecovery.org</a> · r/stopdrinking.
-  </div>
-
-  <footer>voyageonward.com — in development</footer>
-
-</div>
-</body>
-</html>
+      <div class="hm-btn">Close the day&rsquo;s run</div>
+      <div class="hm-weather">Log today as weather</div>
+    </div><div class="phone-label">The Helm — your day, at a glance</div></div></div></div></section><section id="story"><div class="wrap narrow" style="text-align:center;margin-bottom:var(--space-12)"><p class="eyebrow">The idea</p><h2 class="sec">A voyage keeps what a streak throws away.</h2></div><div class="wrap"><div class="story reveal"><div class="story-text"><h3>Every clear day is a day&rsquo;s sailing.</h3><p>Your days without alcohol carry you along a real voyage &mdash; Slocum&rsquo;s <i>Spray</i>, Darwin&rsquo;s <i>Beagle</i>, Shackleton&rsquo;s <i>Endurance</i>. You&rsquo;re always somewhere on the chart, always making way.</p></div><div class="story-visual"><svg class="motif" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><circle cx="24" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="13" y1="28" x2="35" y2="28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div><div class="story flip reveal"><div class="story-text"><h3>A hard day is weather, not failure.</h3><p>Miss a day and you don&rsquo;t lose the voyage &mdash; you meet weather, and sail on. Onward keeps everything you&rsquo;ve already made good; the count of clear days holds, waiting for you to make way again.</p></div><div class="story-visual"><svg class="motif" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><path d="M12 20 Q18 15 24 20 T36 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 29 Q18 24 24 29 T36 29" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div><div class="story reveal"><div class="story-text"><h3>Reaching a port unlocks its story.</h3><p>Forty-one landfalls, each a real place with a true account of what happened there &mdash; sourced, not invented. Finish a voyage and you earn its passage log.</p></div><div class="story-visual"><svg class="motif amber" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><line x1="19" y1="13" x2="19" y2="33" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19 14 L29 18 L19 22 Z" fill="currentColor"/></svg></div></div></div></section><section class="principles"><div class="wrap"><div class="narrow" style="text-align:center;margin-bottom:var(--space-8)"><p class="eyebrow">Along the way</p><h2 class="sec">Milestones that mean something.</h2><p class="lead">Not badges for their own sake &mdash; honours tied to real distance made good.</p></div><div class="phones reveal" style="margin-bottom:var(--space-16)"><div><div class="phone">
+      <div class="pl-eb" style="text-align:left">Honours</div>
+      <div class="pl-sec2">Days made good</div>
+      <div class="hongrid"><div class="hon on"><div class="hon-n">Under Way</div><div class="hon-d">1 day</div></div><div class="hon on"><div class="hon-n">Finding Your Feet</div><div class="hon-d">3 days</div></div><div class="hon on"><div class="hon-n">First Week</div><div class="hon-d">7 days</div></div><div class="hon on"><div class="hon-n">A Fortnight On</div><div class="hon-d">14 days</div></div><div class="hon"><div class="hon-n">Able Seaman</div><div class="hon-d">30 days</div></div><div class="hon"><div class="hon-n">The Hundred</div><div class="hon-d">100 days</div></div></div>
+    </div><div class="phone-label">Honours &mdash; earned, never given</div></div></div><div class="pgrid reveal"><div class="pcell"><h4>It stays on your phone</h4><p>No account. No sign-in. Nothing uploaded, nothing tracked, no ads &mdash; ever.</p></div><div class="pcell"><h4>Honest by design</h4><p>A log book, not treatment. It won&rsquo;t congratulate you for things you didn&rsquo;t do, or shame you for the days you missed.</p></div><div class="pcell"><h4>Free, and staying free</h4><p>No cost, no catch, no upsell, no premium tier. It&rsquo;s free, and it will stay free.</p></div></div></div></section><section class="showcase"><div class="wrap"><div class="narrow" style="text-align:center"><p class="eyebrow">Reading the weather</p><h2 class="sec">See the shape of how you’re going.</h2><p class="lead">Charts that treat your days as a passage: a barometer of how steady it’s felt, salvage saved from the drink not taken, and a log you can look back through — honest about the weather days as much as the clear ones.</p></div><div class="phones reveal"><div><div class="phone chart">
+      <div class="ch-eb">The barometer <span class="ch-right">Last 14 days</span></div>
+      <div class="ch-hero">Fine <span class="ch-sub">&middot; steady</span></div>
+      <svg viewBox="0 0 320 180" style="width:100%;display:block"><defs><linearGradient id="bv2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6b7a91"/><stop offset=".55" stop-color="#7fb8c9"/><stop offset="1" stop-color="#5FD0C5"/></linearGradient><linearGradient id="bf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FD0C5" stop-opacity=".16"/><stop offset="1" stop-color="#5FD0C5" stop-opacity="0"/></linearGradient></defs><line x1="58" y1="150" x2="306" y2="150" stroke="#26405C" stroke-width="1" opacity=".4"/><text x="51" y="153" font-size="9" fill="#3a5170" text-anchor="end" font-family="ui-monospace,Menlo,monospace">Rough</text><line x1="58" y1="116" x2="306" y2="116" stroke="#26405C" stroke-width="1" opacity=".4"/><text x="51" y="120" font-size="9" fill="#3a5170" text-anchor="end" font-family="ui-monospace,Menlo,monospace">Choppy</text><line x1="58" y1="83" x2="306" y2="83" stroke="#26405C" stroke-width="1" opacity=".4"/><text x="51" y="86" font-size="9" fill="#3a5170" text-anchor="end" font-family="ui-monospace,Menlo,monospace">Fair</text><line x1="58" y1="50" x2="306" y2="50" stroke="#26405C" stroke-width="1" opacity=".4"/><text x="51" y="52" font-size="9" fill="#3a5170" text-anchor="end" font-family="ui-monospace,Menlo,monospace">Fine</text><line x1="58" y1="16" x2="306" y2="16" stroke="#26405C" stroke-width="1" opacity=".4"/><text x="51" y="19" font-size="9" fill="#3a5170" text-anchor="end" font-family="ui-monospace,Menlo,monospace">Set fair</text><line x1="58" y1="64" x2="306" y2="64" stroke="#7E92AB" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><path d="M58,150 L58,83 L77,83 L96,94 L115,83 L134,83 L153,72 L172,72 L192,61 L211,61 L230,61 L249,50 L268,38 L287,38 L306,50 L306,150 Z" fill="url(#bf2)"/><polyline points="58,83 77,83 96,94 115,83 134,83 153,72 172,72 192,61 211,61 230,61 249,50 268,38 287,38 306,50" fill="none" stroke="url(#bv2)" stroke-width="2.5"/><circle cx="58" cy="83" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="77" cy="83" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="96" cy="116" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="115" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="134" cy="83" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="153" cy="83" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="172" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="192" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="211" cy="83" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="230" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="249" cy="16" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="268" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="287" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="306" cy="50" r="1.7" fill="#C9D6E5" opacity=".4"/><circle cx="230" cy="50" r="4" fill="#0E1A2B" stroke="#A98BC9" stroke-width="1.6"/><circle cx="306" cy="50" r="6" fill="#5FD0C5" opacity=".22"/><circle cx="306" cy="50" r="3.2" fill="#5FD0C5"/></svg>
+      <div class="ch-leg"><span><i class="sw-line"></i>3-day trend</span><span><i class="sw-dot"></i>Daily</span><span><i class="sw-ring"></i>Weather</span></div>
+    </div><div class="phone-label">The barometer — how steady it’s felt</div></div><div><div class="phone chart">
+      <div class="ch-eb">Salvage &amp; drift <span class="ch-right">The Spray</span></div>
+      <div class="ch-hero"><span style="color:#E8B65A">&pound;138.00</span> <span class="ch-sub">&middot; 14 drift</span></div>
+      <div class="ch-subline">salvage &amp; drift held back &middot; 18 days at sea</div>
+      <svg viewBox="0 0 320 150" style="width:100%;display:block"><line x1="16.0" y1="127.0" x2="306.0" y2="42.0" stroke="#7E92AB" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/><text x="306.0" y="39.0" fill="#7E92AB" font-size="10" text-anchor="end" font-family="ui-monospace,Menlo,monospace">fair winds</text><path d="M16.0,132 L16.0,128.0 L33.1,122.9 L50.1,118.4 L67.2,113.0 L84.2,107.5 L101.3,104.2 L118.4,101.2 L135.4,94.8 L152.5,90.8 L169.5,86.8 L186.6,79.9 L203.6,75.0 L220.7,68.6 L237.8,63.7 L254.8,58.2 L271.9,54.6 L288.9,49.0 L306.0,42.5 L306.0,132 Z" fill="#5FD0C5" opacity=".16"/><polyline points="16.0,128.0 33.1,122.9 50.1,118.4 67.2,113.0 84.2,107.5 101.3,104.2 118.4,101.2 135.4,94.8 152.5,90.8 169.5,86.8 186.6,79.9 203.6,75.0 220.7,68.6 237.8,63.7 254.8,58.2 271.9,54.6 288.9,49.0 306.0,42.5" fill="none" stroke="#5FD0C5" stroke-width="2"/><circle cx="101.3" cy="104.2" r="3" fill="#0E1A2B" stroke="#E8B65A" stroke-width="1.5"/><circle cx="203.6" cy="75.0" r="3" fill="#0E1A2B" stroke="#E8B65A" stroke-width="1.5"/><circle cx="169.5" cy="86.8" r="2" fill="#A98BC9"/><line x1="16" y1="132" x2="306" y2="132" stroke="#26405C"/></svg>
+    </div><div class="phone-label">Salvage — saved from the drink not taken</div></div></div><div class="phones reveal" style="margin-top:28px"><div><div class="phone log">
+      <div class="ch-eb">The Log <span class="ch-right">June &ndash; July</span></div>
+      <div class="lg-grid"><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot wx"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot wx"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot made"></span></div><div class="lc"><span class="lc-dot hollow"></span></div><div class="lc"><span class="lc-dot hollow"></span></div></div>
+      <div class="lg-entry">
+        <div class="lg-day">Wed 8 July &middot; <span class="lg-made">made good</span></div>
+        <div class="lg-note">&ldquo;Tough one after work but walked it off. The Azores tomorrow if I hold.&rdquo;</div>
+      </div>
+      <div class="lg-entry">
+        <div class="lg-day">Fri 3 July &middot; <span class="lg-wx">weather</span></div>
+        <div class="lg-note">&ldquo;Not my day. Logged it honest and moved on.&rdquo;</div>
+      </div>
+    </div><div class="phone-label">The Log — every day, weather and clear</div></div></div></div></section><section><div class="wrap narrow"><div class="plain reveal"><p>Onward wasn&rsquo;t built to be sold. It was built by one person, for himself, because nothing else counted the days in a way he wanted to look at &mdash; and then made free, in case it counted for someone else too.</p></div></div></section><section class="ctaband" id="beta"><div class="wrap narrow"><h2>Still under construction.</h2><p>A small private beta is coming. If you&rsquo;d like to be part of it &mdash; or just to know when it&rsquo;s ready &mdash; get in touch.</p><a href="mailto:hello@voyageonward.com" class="mono-link">hello@voyageonward.com</a></div></section><div class="wrap narrow"><div class="support"><strong>If you need more than a log book.</strong> If drinking is causing you harm, or you&rsquo;re finding it hard to stop, real people can help &mdash; and asking is not a failure of anything. If you&rsquo;ve been drinking heavily every day, stopping suddenly can be medically dangerous; a doctor can help you come off safely.<br>UK &mdash; Drinkline: <a href="tel:03001231110">0300 123 1110</a> (free, confidential) &middot; Samaritans: <a href="tel:116123">116 123</a>. Elsewhere &mdash; <a href="https://www.aa.org">aa.org</a> &middot; <a href="https://smartrecovery.org">smartrecovery.org</a> &middot; r/stopdrinking.</div><footer>voyageonward.com &mdash; in development</footer></div><script>var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.15});document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});</script></body></html>
